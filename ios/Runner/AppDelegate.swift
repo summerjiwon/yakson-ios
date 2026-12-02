@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import Vision
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -12,6 +13,20 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let vision = FlutterMethodChannel(name: "boogi/vision", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    vision.setMethodCallHandler { call, result in
+      guard call.method == "read", let path = call.arguments as? String else { result(FlutterMethodNotImplemented); return }
+      DispatchQueue.global(qos: .userInitiated).async {
+        do {
+          let request = VNRecognizeTextRequest()
+          request.recognitionLevel = .accurate
+          request.recognitionLanguages = ["ko-KR", "en-US"]
+          try VNImageRequestHandler(url: URL(fileURLWithPath: path)).perform([request])
+          let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
+          DispatchQueue.main.async { result(text) }
+        } catch { DispatchQueue.main.async { result(FlutterError(code: "vision", message: "인식할 수 없어요", details: nil)) } }
+      }
+    }
     let phone = FlutterMethodChannel(
       name: "yaksoncare/phone", binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )

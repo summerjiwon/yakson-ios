@@ -2,7 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
+    <key>NSCameraUsageDescription</key><string>처방전의 글자를 읽기 위해 카메라를 사용해요.</string>
+    <key>NSPhotoLibraryUsageDescription</key><string>처방전 사진을 읽기 위해 사용해요.</string>
+    <key>NSMicrophoneUsageDescription</key><string>부기에게 말로 복약 일정을 물어볼 수 있어요.</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>말씀하신 질문을 글자로 바꿔요.</string>
+    <key>NSHealthShareUsageDescription</key><string>하루 걸음 수로 걷기 포인트를 계산해요.</string>
+    <key>NSHealthUpdateUsageDescription</key><string>걸음 수 조회만 요청해요.</string>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
