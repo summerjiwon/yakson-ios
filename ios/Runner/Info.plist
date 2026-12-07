@@ -25,11 +25,11 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>NSCameraUsageDescription</key>
-	<string>처방전이나 약 봉투를 찍어 부기 AI가 약 이름과 시간을 읽어요.</string>
+	<string>약이나 약 봉투 사진을 찍어 약 먹을 때 크게 보여 드리고, 처방전을 찍으면 부기 AI가 약 이름과 시간을 읽어요.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>앨범의 처방전 사진을 골라 부기 AI가 약을 읽어요.</string>
+	<string>앨범에서 약 사진이나 처방전 사진을 골라요.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>"부기야"라고 말해서 약 기록과 질문을 할 수 있어요.</string>
+	<string>"부기야"라고 말해서 약 기록과 질문을 하고, 가족이 부기 전화 때 들려줄 목소리를 녹음해요.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>말씀하신 내용을 글자로 바꿔 부기가 알아들어요.</string>
 	<key>LSRequiresIPhoneOS</key>
