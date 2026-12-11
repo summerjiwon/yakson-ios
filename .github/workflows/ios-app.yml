@@ -1,0 +1,44 @@
+name: iPhone app file
+
+# Builds an unsigned .ipa on every push, free on GitHub's macOS runners for
+# this public repository. An unsigned .ipa does not install by tapping it:
+# it has to be signed on the way in, for example with Sideloadly or AltStore
+# and an Apple ID, or with Xcode.
+
+on:
+  push:
+    branches: [main, claude/boogi-health]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: stable
+      - run: flutter pub get --enforce-lockfile
+      - name: Build the app without signing
+        run: flutter build ios --release --no-codesign
+      - name: Pack it as an unsigned .ipa
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' pubspec.yaml)
+          rm -rf Payload
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "boogi-$version-unsigned.ipa" Payload
+          echo "IPA=boogi-$version-unsigned.ipa" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boogi-ios-unsigned
+          path: ${{ env.IPA }}
+          if-no-files-found: error
+          retention-days: 30
